@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/images/logo.png" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Candyfloss Feed</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="../src/css/style.css" />
+</head>
+
+<body>
+  <!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    <img src="../assets/images/logo.png" alt="Candyfloss Logo" class="logo-img" />
+    <span class="logo-text">Candyfloss</span>
+  </div>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search for friends, topics, or trends..." />
+      <i class="fas fa-search"></i>
+    </div>
+    <div class="user-actions">
+      <a href="feed.html"><i class="fas fa-home icon-btn" title="Home"></i></a>
+      <a href="messages.html"><i class="fas fa-envelope icon-btn" title="Messages"></i></a>
+      <i class="fas fa-bell icon-btn" title="Notifications"></i>
+      <a href="profile.html">
+        <img src="../assets/images/profile.jpg" alt="User Profile" class="header-avatar" />
+      </a>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <div class="container">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar-left">
+      <ul>
+        <li class="active"><a href="feed.html"><i class="fas fa-home"></i> Home</a></li>
+        <li><a href="profile.html"><i class="fas fa-user-circle"></i> Profile</a></li>
+        <li><a href="messages.html"><i class="fas fa-envelope"></i> Messages</a></li>
+        <li><a href="#"><i class="fas fa-users"></i> Groups</a></li>
+        <li><a href="#"><i class="fas fa-chart-line"></i> Trending</a></li>
+        <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+        <li><a href="login.html"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+      </ul>
+      <button class="post-btn">Create Post</button>
+    </aside>
+
+    <!-- MAIN FEED -->
+    <main class="feed">
+      <!-- POST BOX -->
+<div class="post-box">
+        <form id="create-post-form">
+            <div class="post-box-header">
+                <div class="small-avatar post-avatar-img">
+                    <img src="../assets/images/profile.jpg" alt="Your Profile Picture" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <input type="text" id="post-content-input" name="content" placeholder="What's on your mind?" required>
+            </div>
+            
+            <div class="post-box-actions">
+                <button type="button" class="action-btn feeling">
+                    <i class="fas fa-smile"></i> Feeling/Activity
+                </button>
+                <button type="button" class="action-btn photo">
+                    <i class="fas fa-image"></i> Photo/Video
+                </button>
+                <button type="submit" class="action-btn post" style="flex: 1; width: auto; color: white;">
+                    <i class="fas fa-paper-plane"></i> Post Now
+                </button>
+            </div>
+        </form>
+    </div>
+
+      <!-- POST 1 -->
+      <article class="post-card">
+        <div class="post-header">
+
+      </article>
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="sidebar-right">
+      <h3>Active Friends</h3>
+      <div class="friends">
+        <img src="../assets/images/jenna.jpg" alt="Friend 1" class="small avatar">
+        <img src="../assets/images/alice.jpg" alt="Friend 2" class="small avatar">
+        <img src="../assets/images/vera.jpg" alt="Friend 3" class="small avatar">
+        <img src="../assets/images/maya.jpg" alt="Friend 4" class="small avatar">
+        <img src="../assets/images/chloe.jpg" alt="Friend 5" class="small avatar">
+      </div>
+
+      <h3 style="margin-top: 30px;">Who to Follow</h3>
+      <ul style="list-style: none; padding: 0;">
+        <li style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="../assets/images/charlotte.jpg" alt="Charlotte Rose" class="small-avatar">
+            <span style="font-size: 0.9rem;">Charlotte Rose</span>
+          </div>
+          <button class="post-btn" style="padding: 5px 10px; margin: 0; width: auto; font-size: 0.8rem;">Follow</button>
+        </li>
+        <li style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="../assets/images/amelia.jpg" alt="Amelia Claire" class="small-avatar">
+            <span style="font-size: 0.9rem;">Amelia Claire</span>
+          </div>
+          <button class="post-btn" style="padding: 5px 10px; margin: 0; width: auto; font-size: 0.8rem;">Follow</button>
+        </li>
+        <li style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <img src="../assets/images/nami.jpg" alt="Nami" class="small-avatar">
+            <span style="font-size: 0.9rem;">Nami</span>
+          </div>
+          <button class="post-btn" style="padding: 5px 10px; margin: 0; width: auto; font-size: 0.8rem;">Follow</button>
+        </li>
+      </ul>
+    </aside>
+  </div>
+
+  <!-- JS -->
+  <script src="../src/js/main.js"></script>
+</body>
+</html>

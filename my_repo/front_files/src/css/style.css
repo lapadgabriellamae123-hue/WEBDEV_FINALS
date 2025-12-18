@@ -1,0 +1,644 @@
+
+        /* --- 1. THEME.CSS (Colors and Variables) --- */
+        :root {
+            --clr-primary: #FFB6C1; /* Light Pink - Original Candyfloss Pink */
+            --clr-accent: #F5D9E2; /* Lighter Pink/Soft Background */
+            --clr-background: #f8f8f8; /* App Background (from user's CSS) */
+            --clr-white: #FFFFFF;
+            --clr-text-dark: #333333;
+            --clr-text-light: #555555;
+            --clr-border: #ddd; /* Lighter border from user's CSS */
+            --btn-gradient: linear-gradient(135deg, #FF6F91 0%, #FF85A2 100%);
+            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+
+        body {
+            background-color: var(--clr-background);
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--clr-text-dark);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. GLOBAL UTILITIES & LAYOUT --- */
+
+        .page {
+            display: none; 
+            min-height: 100vh;
+            width: 100vw;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            }
+
+        .logo-img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            border-radius: 8px; /* optional: makes it softer */
+            }
+
+
+                /* Global Avatar Styles for all small-avatar divs */
+        .small-avatar {
+            width: 40px; /* Default size for general small avatars */
+            height: 40px;
+            border-radius: 50%; /* Makes the container circular */
+            overflow: hidden; /* **THIS IS KEY:** Clips content outside the border-radius */
+            display: flex; /* Helps in centering content if it's text */
+            justify-content: center;
+            align-items: center;
+            background-color: var(--clr-primary-light); /* Fallback background color */
+            color: var(--clr-white);
+            font-weight: 600;
+            font-size: 1.1rem;
+            flex-shrink: 0; /* Prevents the avatar from shrinking in flex containers */
+        }
+
+        /* Styles for the image inside a circular avatar container */
+        .small-avatar.post-avatar-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Ensures the image covers the entire circular area */
+            display: block; /* Removes any extra space around the image */
+        }
+
+        /* For the header avatar (PFP) */
+        .header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.2s ease;
+            display: flex; /* To center the image within */
+            justify-content: center;
+            align-items: center;
+        }
+
+        .header-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* For the larger profile page avatar */
+        .profile-avatar {
+            width: 128px; /* Bigger size for profile page */
+            height: 128px;
+            border-radius: 50%; /* Make it circular */
+            overflow: hidden; /* Clip content to the circle */
+            border: 4px solid var(--clr-white); /* White border around the profile pic */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-top: -80px; /* Pulls it up over the cover photo */
+            margin-left: 20px;
+            z-index: 10; /* Ensure it's above other elements if positioned */
+            position: relative; /* For z-index to work reliably */
+            flex-shrink: 0;
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        /* Avatars & Placeholders */
+        .avatar, .header-avatar, .small-avatar, .profile-avatar, .active-friend-avatar {
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: var(--clr-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #884A59;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        .avatar { width: 40px; height: 40px; border: 2px solid var(--clr-accent); }
+        .small-avatar { width: 30px; height: 30px; font-size: 0.7rem; }
+        .header-avatar { width: 32px; height: 32px; font-size: 0.7rem; cursor: pointer;}
+        .profile-avatar { width: 100px; height: 100px; font-size: 2rem; margin-bottom: 15px;} 
+
+        /* Buttons & Interactions */
+        .icon-btn { font-size: 1.25rem; color: var(--clr-text-light); cursor: pointer; transition: color 0.2s; }
+        .icon-btn:hover { color: var(--clr-primary); }
+        .btn { padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s, box-shadow 0.2s; }
+        .primary-btn { background: var(--btn-gradient); color: var(--clr-white); box-shadow: 0 8px 15px rgba(255, 111, 145, 0.3); }
+        .primary-btn:hover { background: linear-gradient(135deg, #FF85A2 0%, #FF6F91 100%); box-shadow: 0 4px 8px rgba(255, 111, 145, 0.5); }
+        .full-width { width: 100%; }
+
+        a { color: var(--clr-primary); text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #FF85A2; }
+        
+        /* --- 2. AUTHENTICATION PAGES (Login/Signup) --- */
+
+        #login-page, #signup-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #F9EBEA 0%, #FFD1DC 100%); 
+        }
+
+        .auth-container {
+            background-color: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: var(--shadow-glass); 
+            width: 90%;
+            max-width: 850px; 
+            display: flex;
+            min-height: 550px;
+            overflow: hidden;
+            position: relative; 
+        }
+
+            .auth-illustration img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* keeps the full image visible */
+            border-radius: 16px;
+            }
+
+            .auth-image {
+            width: 100%;
+            height: 100%;
+            max-width: 400px; 
+            border-radius: 12px;
+            object-fit: cover; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+
+        .auth-form-area {
+            width: 55%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .auth-form-area {
+            width: 55%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .auth-form-area h1 { color: var(--clr-primary); margin-bottom: 5px; font-size: 2.5rem; font-weight: 800; }
+        .auth-form-area .welcome-message { color: var(--clr-text-light); margin-bottom: 30px; font-size: 1rem; }
+        
+        .alt-switch-link {
+            position: absolute; top: 25px; right: 25px; font-size: 0.9rem; color: var(--clr-text-light);
+        }
+        .alt-switch-link a { font-weight: bold; color: var(--clr-primary); }
+
+        .auth-form { width: 100%; max-width: 350px; text-align: center; }
+        .auth-form .input-group { margin-bottom: 20px; position: relative; text-align: left; }
+        .auth-form label { display: block; font-size: 0.9rem; color: var(--clr-text-dark); margin-bottom: 5px; font-weight: 500; }
+        
+        .auth-form input {
+            width: 100%; padding: 15px 15px; border: none; border-radius: 12px;
+            background-color: var(--clr-white); box-shadow: var(--shadow-card); box-sizing: border-box;
+            font-size: 1rem; color: var(--clr-text-dark);
+        }
+        
+        .password-toggle { position: absolute; right: 15px; top: 50%; transform: translateY(25%); color: var(--clr-text-light); cursor: pointer; font-size: 1rem; }
+        .forgot-password { display: block; text-align: right; margin-bottom: 30px; font-size: 0.9rem; color: var(--clr-text-light); }
+        .social-divider { display: flex; align-items: center; text-align: center; color: var(--clr-text-light); font-size: 0.9rem; margin: 30px 0 20px 0; }
+        .social-divider::before, .social-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--clr-border); }
+        .social-divider:not(:empty)::before { margin-right: .5em; }
+        .social-divider:not(:empty)::after { margin-left: .5em; }
+        .social-login { display: flex; justify-content: center; gap: 15px; }
+        
+        .social-btn {
+            width: 48px; height: 48px; border-radius: 12px; display: flex; justify-content: center;
+            align-items: center; background-color: var(--clr-white); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); 
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--clr-border);
+        }
+
+        .social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); }
+        .social-btn i { font-size: 1.4rem; }
+        .social-btn img { width: 24px; height: 24px; }
+        
+        /* --- Mobile Responsiveness for Auth Page --- */
+        @media (max-width: 800px) {
+            .auth-container { flex-direction: column; min-height: auto; max-width: 400px; }
+            .auth-illustration { width: 100%; height: 150px; border-radius: 20px 20px 0 0; }
+            .auth-illustration .img-placeholder { border-radius: 20px 20px 0 0; }
+            .auth-form-area { width: 100%; padding: 30px 20px; }
+            .alt-switch-link { position: static; text-align: center; margin-bottom: 20px; }
+            .auth-form-area h1 { font-size: 2rem; }
+        }
+        /* --- 2. BASE STYLES & LAYOUT --- */
+        
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--clr-background);
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header (kept fixed positioning for stability) --- */
+        .main-header {
+            display: flex; justify-content: space-between; align-items: center; padding: 10px 40px;
+            background-color: var(--clr-white); border-bottom: 1px solid var(--clr-border);
+            position: sticky; top: 0; z-index: 100; height: 54px; 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .logo-text { font-size: 1.5rem; font-weight: bold; color: var(--clr-primary); }
+        .search-bar {
+            display: flex; align-items: center; flex-grow: 1; max-width: 500px; margin: 0 40px;
+            background-color: var(--clr-accent); border-radius: 20px; padding: 5px 15px; 
+        }
+        .search-bar input { border: none; background: transparent; padding: 0; width: 100%; outline: none; }
+        .user-actions { display: flex; gap: 20px; align-items: center; }
+        .icon-btn { font-size: 1.25rem; color: var(--clr-text-light); cursor: pointer; transition: color 0.2s; }
+        .icon-btn:hover { color: var(--clr-primary); }
+        .header-avatar { width: 32px; height: 32px; font-size: 0.7rem; cursor: pointer; border-radius: 50%; background-color: var(--clr-accent); display: flex; justify-content: center; align-items: center; color: #884A59;}
+
+
+        /* --- 3. SIDEBARS --- */
+
+        /* Left Sidebar (Navigation) */
+        .sidebar-left {
+            flex: 1;
+            max-width: 220px;
+            background-color: var(--clr-white);
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: var(--shadow-card);
+            position: sticky; /* ADDED: Sticky position */
+            top: 74px; /* ADDED: Offset from the sticky header (54px height + 20px padding) */
+            justify-content: flex-start;
+        }
+
+        .sidebar-left ul { list-style: none; padding: 0; margin: 0; }
+
+        .sidebar-left li {
+            margin: 12px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--clr-text-dark);
+            padding: 8px 0;
+            transition: color 0.2s;
+        }
+
+        .sidebar-left li i {
+            margin-right: 10px;
+            font-size: 1.1rem;
+            color: var(--clr-text-light);
+            width: 20px;
+        }
+        
+        .sidebar-left li:hover, .sidebar-left li.active { color: var(--clr-primary); }
+        .sidebar-left li:hover i, .sidebar-left li.active i { color: var(--clr-primary); }
+
+        .post-btn {
+            background-color: var(--clr-primary);
+            color: var(--clr-white);
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            margin-top: 20px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 600;
+            box-shadow: 0 4px 6px rgba(255, 182, 193, 0.5);
+            transition: opacity 0.2s;
+        }
+        .post-btn:hover { opacity: 0.9; }
+
+        /* Right Sidebar */
+        .sidebar-right {
+            flex: 1;
+            max-width: 250px;
+            background-color: var(--clr-white);
+            border-radius: 12px;
+            padding: 20px;
+            height: fit-content;
+            box-shadow: var(--shadow-card);
+            position: sticky; /* ADDED: Sticky position */
+            top: 74px; /* ADDED: Offset from the sticky header (54px height + 20px padding) */
+        }
+
+        .sidebar-right h3 {
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: var(--clr-text-dark);
+            border-bottom: 1px solid var(--clr-border);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .friends { display: flex; flex-wrap: wrap; gap: 5px; }
+        
+        .friends span {
+            display: inline-block;
+            background-color: var(--clr-primary);
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            text-align: center;
+            line-height: 35px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(255, 182, 193, 0.5);
+            transition: transform 0.2s;
+        }
+        .friends span:hover { transform: scale(1.1); }
+        
+        .small-avatar {
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%;
+            background-color: var(--clr-accent);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #884A59;
+            font-weight: bold;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+        }
+        
+        /* --- 4. FEED & POSTS --- */
+
+        /* Main Feed */
+        .feed {
+            flex: 2;
+            min-width: 500px;
+            padding: 0;
+        }
+
+        /* Create Post Box */
+        .post-box {
+            background-color: var(--clr-white);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            margin-bottom: 20px;
+        }
+        
+        .post-box-header { display: flex; gap: 10px; align-items: center; }
+
+        .post-box input {
+            flex-grow: 1;
+            border: 1px solid var(--clr-border);
+            border-radius: 20px;
+            padding: 10px 15px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .post-box input:focus { border-color: var(--clr-primary); }
+
+        .post-box-actions {
+        display: flex;
+        justify-content: space-between; /* evenly spread */
+        align-items: center;
+        gap: 10px;
+        margin-top: 15px;
+        padding-top: 10px;
+        border-top: 1px solid #eee;
+        }
+
+        /* Base button style */
+        .action-btn {
+        flex: 1; /* make all 3 equal width */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        border: none;
+        border-radius: 8px;
+        padding: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s, transform 0.1s;
+        color: white;
+        }
+
+        /* Button colors */
+        .action-btn.feeling {
+        background-color: #f6b4bea8; /* pink */
+        }
+
+        .action-btn.photo {
+        background-color: #f59ec7c1; /* light purple */
+        }
+
+        .action-btn.post {
+        background-color: #ff9eb5b1; /* lighter pink */
+        }
+
+        /* Hover animation */
+        .action-btn:hover {
+        opacity: 0.9;
+        transform: scale(1.03);
+        }
+
+        /* Icon color/size consistency */
+        .action-btn i {
+        font-size: 1rem;
+        }
+
+        /* Optional: make it look cleaner on mobile */
+        @media (max-width: 600px) {
+        .post-box-actions {
+            flex-direction: column;
+            gap: 8px;
+        }
+        }
+
+        /* Post Card Styling */
+        .post-card {
+            background-color: var(--clr-white);
+            border-radius: 12px;
+            box-shadow: var(--shadow-card);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; }
+        
+        .username { font-weight: 600; }
+        .timestamp { font-size: 0.8rem; color: var(--clr-text-light); }
+
+        .image-placeholder {
+            background-color: #ffd6de; /* Soft pink */
+            border-radius: 10px;
+            height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #884A59; /* Darker pink text */
+            margin-top: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            font-style: italic;
+        }
+        
+        .post-footer {
+            display: flex;
+            gap: 20px;
+            color: var(--clr-text-light);
+            font-size: 0.9rem;
+            padding-top: 10px;
+            border-top: 1px solid #eee;
+        }
+        
+        .post-action { cursor: pointer; transition: color 0.2s; }
+        .post-action:hover { color: var(--clr-primary); }
+
+
+        /* --- 5. PAGE STYLES (Messages/Profile) --- */
+
+        #messages-page .container { max-width: 900px; }
+        .messages-layout { display: flex; height: calc(100vh - 110px); background: var(--clr-white); border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; }
+        .chat-list { width: 300px; border-right: 1px solid var(--clr-border); padding: 15px 0; overflow-y: auto; }
+        .chat-area { flex-grow: 1; display: flex; flex-direction: column; }
+        
+        .chat-item { display: flex; align-items: center; padding: 10px 15px; cursor: pointer; transition: background-color 0.1s; }
+        .chat-item:hover, .chat-item.active { background-color: var(--clr-accent); }
+        .chat-info { flex-grow: 1; margin-left: 10px; }
+        .chat-info strong { display: block; font-size: 0.95rem; color: var(--clr-text-dark); }
+        .chat-info small { font-size: 0.8rem; color: var(--clr-text-light); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        .chat-header { padding: 15px 20px; border-bottom: 1px solid var(--clr-border); display: flex; align-items: center; gap: 10px; font-weight: 600; }
+        .chat-content { flex-grow: 1; padding: 20px; overflow-y: auto; background-color: var(--clr-background); }
+        .chat-input-box { padding: 15px; border-top: 1px solid var(--clr-border); display: flex; gap: 10px; }
+        .chat-input-box input { flex-grow: 1; padding: 10px 15px; border: 1px solid var(--clr-border); border-radius: 20px; }
+        .chat-input-box button { background-color: var(--clr-primary); color: var(--clr-white); border: none; border-radius: 20px; padding: 10px 15px; cursor: pointer; }
+
+        .message { margin-bottom: 10px; max-width: 70%; padding: 10px 15px; border-radius: 15px; line-height: 1.4; }
+        .message.incoming { background-color: var(--clr-white); align-self: flex-start; margin-right: auto; }
+        .message.outgoing { background-color: var(--clr-primary); color: var(--clr-white); align-self: flex-end; margin-left: auto; }
+
+        /* Profile Page Specific */
+        /* --- 5. PROFILE PAGE STYLES (ORIGINAL CARD LAYOUT) --- */
+        .profile-card { background-color: var(--clr-white); border-radius: 12px; box-shadow: var(--shadow-card); margin-bottom: 20px; padding-bottom: 20px; }
+        .cover-photo-placeholder { height: 200px; background-color: #fce4ec; border-radius: 12px 12px 0 0; display: flex; justify-content: center; align-items: center; font-style: italic; color: #884A59; }
+        .profile-info { text-align: center; margin-top: -60px; padding: 0 20px; }
+        .profile-avatar { width: 100px; height: 100px; margin: 0 auto 10px; border: 4px solid var(--clr-white); box-shadow: var(--shadow-card); font-size: 2rem; }
+        .profile-stats   { display: flex; justify-content: center; gap: 30px; margin-top: 15px; }
+        .stat-item strong { display: block; font-size: 1.2rem; color: var(--clr-primary); }
+        
+        /* Profile Nav Styling */
+        .profile-nav { margin-top: 20px; display: flex; justify-content: center; gap: 30px; border-bottom: 1px solid var(--clr-border); padding-bottom: 10px; margin-bottom: 20px; }
+        .profile-nav button { background: none; border: none; color: var(--clr-text-light); font-weight: 500; transition: color 0.2s; padding: 5px 10px; cursor: pointer; }
+        .profile-nav button.active { color: var(--clr-primary); border-bottom: 2px solid var(--clr-primary); }
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr; 
+            gap: 15px; 
+            padding: 0 20px 20px;
+        }
+
+        .grid-item {
+            border-radius: 8px;
+            height: 200px; 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            transition: transform 0.2s ease-in-out;
+            cursor: pointer;
+            background-color: var(--clr-accent); 
+        }
+
+        /* Ensure the responsive rule for small screens is still effective */
+        @media (max-width: 900px) {
+            .profile-grid {
+                /* On small screens, go back to 2 columns */
+                grid-template-columns: 1fr 1fr; 
+            }
+        }
+
+        /* --- 6. AUTHENTICATION PAGES (Login/Signup - Not in main view) --- */
+        #login-page, #signup-page {
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background: linear-gradient(135deg, #F9EBEA 0%, #FFD1DC 100%); 
+        }
+
+        .auth-container {
+            background-color: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: var(--shadow-glass); 
+            width: 90%; max-width: 850px; display: flex; min-height: 550px;
+            overflow: hidden; position: relative; 
+        }
+        .auth-illustration { width: 45%; background: var(--clr-illustration-bg); display: flex; justify-content: center; align-items: center; padding: 20px; border-radius: 20px 0 0 20px; text-align: center; color: var(--clr-white); font-weight: 700; font-size: 1.2rem; position: relative; }
+        .auth-illustration .img-placeholder { width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; color: rgba(255, 255, 255, 0.7); font-weight: 600; background-color: rgba(0,0,0,0.1); background-size: cover; background-position: center; border-radius: 20px 0 0 20px; background-image: url('https://placehold.co/400x550/D4A5E0/A9A0F6?text=Welcome+to+Aura+Life'); }
+        .auth-form-area { width: 55%; padding: 40px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .auth-form-area h1 { color: var(--clr-primary); margin-bottom: 5px; font-size: 2.5rem; font-weight: 800; }
+        .auth-form-area .welcome-message { color: var(--clr-text-light); margin-bottom: 30px; font-size: 1rem; }
+        .alt-switch-link { position: absolute; top: 25px; right: 25px; font-size: 0.9rem; color: var(--clr-text-light); }
+        .alt-switch-link a { font-weight: bold; color: var(--clr-primary); }
+        .auth-form { width: 100%; max-width: 350px; text-align: center; }
+        .auth-form .input-group { margin-bottom: 20px; position: relative; text-align: left; }
+        .auth-form label { display: block; font-size: 0.9rem; color: var(--clr-text-dark); margin-bottom: 5px; font-weight: 500; }
+        .auth-form input { width: 100%; padding: 15px 15px; border: none; border-radius: 12px; background-color: var(--clr-white); box-shadow: var(--shadow-card); box-sizing: border-box; font-size: 1rem; color: var(--clr-text-dark); }
+        .password-toggle { position: absolute; right: 15px; top: 50%; transform: translateY(25%); color: var(--clr-text-light); cursor: pointer; font-size: 1rem; }
+        .forgot-password { display: block; text-align: right; margin-bottom: 30px; font-size: 0.9rem; color: var(--clr-text-light); }
+        .social-divider { display: flex; align-items: center; text-align: center; color: var(--clr-text-light); font-size: 0.9rem; margin: 30px 0 20px 0; }
+        .social-divider::before, .social-divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--clr-border); }
+        .social-divider:not(:empty)::before { margin-right: .5em; }
+        .social-divider:not(:empty)::after { margin-left: .5em; }
+        .social-login { display: flex; justify-content: center; gap: 15px; }
+        .social-btn { width: 48px; height: 48px; border-radius: 12px; display: flex; justify-content: center; align-items: center; background-color: var(--clr-white); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 1px solid var(--clr-border); }
+        .social-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12); }
+        .social-btn i { font-size: 1.4rem; }
+        .social-btn img { width: 24px; height: 24px; }
+        
+        /* --- 7. Mobile Responsiveness --- */
+        @media (max-width: 900px) {
+            .container { flex-direction: column; gap: 10px; padding: 10px; }
+            .sidebar-left, .sidebar-right { max-width: 100%; width: 100%; padding: 15px; border-radius: 10px; position: static; top: auto; } /* Removed sticky on mobile */
+            .feed { min-width: unset; }
+            .main-header { padding: 10px 15px; }
+            .search-bar { margin: 0 10px; }
+
+            /* Mobile Auth */
+            .auth-container { flex-direction: column; min-height: auto; max-width: 400px; }
+            .auth-illustration { width: 100%; height: 150px; border-radius: 20px 20px 0 0; }
+            .auth-illustration .img-placeholder { border-radius: 20px 20px 0 0; }
+            .auth-form-area { width: 100%; padding: 30px 20px; }
+            .alt-switch-link { position: static; text-align: center; margin-bottom: 20px; }
+            .auth-form-area h1 { font-size: 2rem; }
+
+            /* Mobile Messages */
+            .messages-layout { height: auto; flex-direction: column; }
+            .chat-list { width: 100%; border-right: none; border-bottom: 1px solid var(--clr-border); max-height: 250px; }
+            .chat-area { flex-grow: 1; }
+        }

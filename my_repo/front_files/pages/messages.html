@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="../assets/images/logo.png" type="image/x-icon">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Messages | Candyfloss</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+  <!-- Main Style -->
+  <link rel="stylesheet" href="../src/css/style.css" />
+</head>
+
+<body>
+  <!-- HEADER -->
+<header class="main-header">
+  <div class="logo">
+    <img src="../assets/images/logo.png" alt="Candyfloss Logo" class="logo-img" />
+    <span class="logo-text">Candyfloss</span>
+    </div>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search messages..." />
+      <i class="fas fa-search"></i>
+    </div>
+
+    <div class="user-actions">
+      <a href="feed.html"><i class="fas fa-home icon-btn" title="Home"></i></a>
+      <a href="messages.html"><i class="fas fa-envelope icon-btn" title="Messages"></i></a>
+      <i class="fas fa-bell icon-btn" title="Notifications"></i>
+      <a href="profile.html">
+        <img src="../assets/images/profile.jpg" alt="User Profile" class="header-avatar" />
+      </a>
+    </div>
+  </header>
+
+        <div class="container" style="max-width: 900px; margin-top: 10px; padding: 10px;">
+            <div class="messages-layout">
+                <div class="chat-list">
+                    <h3 style="padding: 0 15px; margin-top: 0; font-size: 1.1rem; color: var(--clr-primary);">Direct Messages</h3>
+                    <div class="chat-item active">
+                        <div class="small-avatar">L</div>
+                        <div class="chat-info">
+                            <strong>Luca Romano</strong>
+                            <small>I think my favorite kind of love is...</small>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="small-avatar">J</div>
+                        <div class="chat-info">
+                            <strong>Jerome Black</strong>
+                            <small>See you at the usual spot tomorrow?</small>
+                        </div>
+                    </div>
+                    <div class="chat-item">
+                        <div class="small-avatar">M</div>
+                        <div class="chat-info">
+                            <strong>Mona Lisa</strong>
+                            <small>That new feature is amazing!</small>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chat-area">
+                    <div class="chat-header">
+                        <div class="small-avatar">L</div>
+                        <span>Luca Romano</span>
+                    </div>
+                    
+                    <div class="chat-content">
+                        <div class="message incoming">Hey! Just checking in to see how your project is going.</div>
+                        <div class="message outgoing">It's going great, thanks! Almost ready for the launch.</div>
+                        <div class="message incoming">Awesome! Let me know if you need any beta testers.</div>
+                        <div class="message outgoing">Will do! Maybe grab a coffee next week?</div>
+                        <div class="message incoming">Sounds perfect! ☕</div>
+                    </div>
+                    
+                    <div class="chat-input-box">
+                        <input type="text" placeholder="Type a message...">
+                        <button><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  <!-- JS -->
+  <script src="../src/js/main.js"></script>
+</body>
+</html>
